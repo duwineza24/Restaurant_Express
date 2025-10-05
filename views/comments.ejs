@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User Dashboard - View Comments</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    .navbar {
+      background: #333;
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-actions .btn {
+      margin-left: 10px;
+      background: #00aaff;
+      color: #fff;
+      padding: 8px 12px;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    h2.page-title {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 28px;
+      color: #333;
+    }
+
+    .back-to-dashboard {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .back-btn {
+      background-color: #28a745;
+      padding: 10px 16px;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: 600;
+      display: inline-block;
+      transition: background-color 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background-color: #218838;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 30px 20px;
+      max-width: 1000px;
+      margin: 0 auto 50px auto;
+    }
+
+    .fetching {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 130px;
+    }
+
+    .fetching p {
+      margin: 0 0 15px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: #444;
+    }
+
+    .fetching small {
+      color: #888;
+      font-size: 13px;
+      text-align: right;
+      user-select: none;
+    }
+
+    .no-comments {
+      text-align: center;
+      padding: 50px;
+      font-size: 18px;
+      color: #777;
+    }
+
+    @media (max-width: 600px) {
+      h2.page-title {
+        font-size: 22px;
+      }
+
+      .fetching {
+        padding: 15px;
+      }
+
+      .fetching p {
+        font-size: 14px;
+      }
+
+      .back-btn {
+        font-size: 14px;
+        padding: 8px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <h1>Food Dashboard</h1>
+    <div class="nav-actions">
+      <a href="/user" class="btn">Back</a>
+      <a href="/logout" class="btn logout">Logout</a>
+    </div>
+  </nav>
+
+  <h2 class="page-title">User Comments</h2>
+
+  <div class="back-to-dashboard">
+    <a href="/user" class="back-btn">← Back to Dashboard</a>
+  </div>
+
+  <div class="grid-container">
+    <% if (commentData.length === 0) { %>
+      <div class="no-comments">No comments available.</div>
+    <% } else { %>
+      <% commentData.forEach(comment => { %>
+        <div class="fetching">
+          <% if (comment.food_id && comment.food_id.name) { %>
+            <p><strong>Food:</strong> <%= comment.food_id.name %></p>
+          <% } %>
+          <p><%= comment.comment %></p>
+          
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+</body>
+</html>
